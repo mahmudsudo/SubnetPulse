@@ -9,6 +9,9 @@ A Bittensor subnet observability dashboard built around transparent, sourced met
 - Server-side API-key handling; the Taostats key is never sent to the browser
 - Explicit demo mode when no provider key is configured
 - Custom JSON provider override
+- 30-second provider cache and 60-second dashboard refresh
+- Local minimum-validator threshold alerts
+- In-memory recent subnet snapshot history endpoint
 - Refreshable dashboard and health endpoint
 
 ## Run
