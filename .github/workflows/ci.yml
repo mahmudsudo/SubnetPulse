@@ -11,5 +11,4 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: node --check server.js
-      - run: npm test
+      - run: node --check server.js && node --check public/app.jsn: npm test
