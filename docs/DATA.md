@@ -1,7 +1,13 @@
-# Data provider contract
+# Live data source
 
-SubnetPulse deliberately does not invent current Bittensor metrics. Configure `SUBNET_PROVIDER_URL` to an HTTPS JSON endpoint returning either an array or an object with `subnets` / `data` array.
+SubnetPulse integrates directly with the Taostats read-only API:
 
-Each item may provide: `netuid` (or `id`), `name` (or `subnet_name`), `symbol`, `emission` (or `emission_rate`), `validators` (or `validator_count`), `miners` (or `miner_count`), and `updated_at`.
+- Endpoint: `GET https://api.taostats.io/v1/subnets/metrics?limit=200`
+- Authentication: `Authorization: YOUR_API_KEY` (no Bearer prefix)
+- Key: create a Taostats API key; keep it only in the server environment as `TAOSTATS_API_KEY`.
+- The endpoint returns a `data` array with per-subnet snapshots. The dashboard maps `netuid`, `emission`, `active_validators`, `active_miners`, `active_keys`, `timestamp`, `block_number`, and `owner`.
+- Taostats reports `emission` as RAO. The API adapter converts it to TAO for display.
 
-An optional bearer token is sent from the server only. Provider failures return HTTP 502; missing provider configuration returns explicitly labeled demo mode. Before production, select and verify a provider, map its official response schema, and show timestamps/units for each metric.
+When no API key is configured, the dashboard returns a single explicitly labeled demo placeholder with null metrics. It never fabricates validator counts or emission values. A custom provider can be configured with `SUBNET_PROVIDER_URL`; it must return a JSON array or an object with a `data` / `subnets` array. A custom bearer token can be supplied through `SUBNET_PROVIDER_TOKEN`.
+
+The current dashboard fetches a fresh snapshot on each refresh. Production hardening should add provider-aware caching, request budgets, historical storage, and alert delivery.
